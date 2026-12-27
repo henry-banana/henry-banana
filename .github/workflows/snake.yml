@@ -8,7 +8,7 @@ name: Generate Snake Animation
 on:
   # Runs every 12 hours
   schedule:
-    - cron: "0 */12 * * *"
+    - cron: "17 */12 * * *"
   # Allows manual trigger
   workflow_dispatch:
 
@@ -23,7 +23,7 @@ jobs:
     steps:
       # Generate snake SVGs from contribution graph
       - name: Generate snake SVG
-        uses: Platane/snk@v3
+        uses: Platane/snk@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3
         with:
           github_user_name: henry-banana
           outputs: |
@@ -33,7 +33,7 @@ jobs:
 
       # Push generated files to 'output' branch
       - name: Push to output branch
-        uses: crazy-max/ghaction-github-pages@v3.1.0
+        uses: crazy-max/ghaction-github-pages@80cf0dddcbee30a0e5f9da6af0402c3aef8d1856 # v5.1.0
         with:
           target_branch: output
           build_dir: dist
